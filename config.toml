@@ -52,8 +52,9 @@ back_cover_page = { expr = "{num_pages} + 2" }
 spine_cover_page = { expr = "{back_cover_page}" }
 spine_width_px = 0
 
+# NOTE this book has only a back flap
 front_flap_page = 0
-back_flap_page = 0
+back_flap_page = { expr = "{num_pages} + 3" }
 
 extra_cover_pages = []
 
