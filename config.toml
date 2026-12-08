@@ -24,6 +24,7 @@ isbn = 9783982651262
 # not in goodreads!
 # https://www.goodreads.com/search?q=9783982651262
 # https://www.goodreads.com/search?q=3982651263
+# https://www.goodreads.com/topic/show/24936900-add-book-michael-beleites---dorf-ethos-f-r-eine-bodenst-ndige-moral-2
 # goodreads = 0
 store_url = "https://www.amazon.de/dp/3982651263"
 # cover_image = "075-level/001.tiff"
