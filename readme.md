@@ -1,6 +1,6 @@
 <!-- <h1-author-title-year> -->
 
-# TODO_BOOK_AUTHOR_NAME_YEAR
+# Michael Beleites - Dorf-Ethos: Für eine bodenständige Moral (2025)
 
 <!-- </h1-author-title-year> -->
 
@@ -8,7 +8,7 @@
 
 <!-- <cover-image> -->
 
-![TODO_BOOK_AUTHOR_NAME_YEAR](TODO_BOOK_COVER_IMAGE_PATH)
+![Michael Beleites - Dorf-Ethos: Für eine bodenständige Moral (2025)](OEBPS/images/209.avif)
 
 <!-- </cover-image> -->
 
@@ -16,7 +16,7 @@
 
 <!-- <store-url> -->
 
-TODO_BOOK_STORE_URL
+https://www.amazon.de/dp/3982651263
 
 <!-- </store-url> -->
 
@@ -26,7 +26,26 @@ TODO_BOOK_STORE_URL
 
 <!-- <description> -->
 
-TODO_BOOK_STORE_DESCRIPTION
+Dorf-Ethos: Für eine bodenständige Moral
+
+Auf dem Land haben die Menschen mehr Raum und mehr Zeit,
+die sozialen Beziehungen und das Umweltverhältnis sind hier unmittelbarer.
+So auch der Zugang zum kollektiven Unbewussten,
+in dem das kulturelle Gedächtnis aufgehoben ist.
+
+Davon können wir alle lernen,
+denn eine an ethischen Werten orientierte Stadt-Land-Begegnung ist möglich,
+und kann der Anfang einer moralischen Erneuerung der Gesellschaft werden:
+Ein Zugang zum Dorfethos ist der Schlüssel zum Weltethos.
+
+- Autor: Michael Beleites
+- Verlag: Edition BuchHaus Loschwitz
+- Veröffentlicht: 2025-10-15
+- Auflage: 1
+- Sprache: Deutsch
+- Seiten: 208
+- ISBN-10: 3982651263
+- ISBN-13: 9783982651262
 
 <!-- </description> -->
 
@@ -52,11 +71,13 @@ TODO_BOOK_TORRENT_MAGNET_LINK
 
 <!-- <mirrors-list> -->
 
-- https://github.com/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://gg6zxtreajiijztyy5g6bt5o6l3qu32nrg7eulyemlhxwwl6enk6ghad.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://git.dkforestseeaaq2dqz2uflmlsybvnq2irzn4ygyvu53oazyorednviid.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://it7otdanqu7ktntxzm427cba6i53w6wlanlh23v5i3siqmos47pzhvyd.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://gdatura24gtdy23lxd7ht3xzx6mi7mdlkabpvuefhrjn4t5jduviw5ad.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
+- https://github.com/milahu/michael-beleites-dorf-ethos-2025
+- https://codeberg.org/milahu/michael-beleites-dorf-ethos-2025
+- https://git.disroot.org/milahu/michael-beleites-dorf-ethos-2025
+- http://gg6zxtreajiijztyy5g6bt5o6l3qu32nrg7eulyemlhxwwl6enk6ghad.onion/milahu/michael-beleites-dorf-ethos-2025
+- http://git.dkforestseeaaq2dqz2uflmlsybvnq2irzn4ygyvu53oazyorednviid.onion/milahu/michael-beleites-dorf-ethos-2025
+- http://it7otdanqu7ktntxzm427cba6i53w6wlanlh23v5i3siqmos47pzhvyd.onion/milahu/michael-beleites-dorf-ethos-2025
+- http://gdatura24gtdy23lxd7ht3xzx6mi7mdlkabpvuefhrjn4t5jduviw5ad.onion/milahu/michael-beleites-dorf-ethos-2025
 
 <!-- </mirrors-list> -->
 
