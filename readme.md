@@ -8,7 +8,7 @@
 
 <!-- <cover-image> -->
 
-![Michael Beleites - Dorf-Ethos: Für eine bodenständige Moral (2025)](OEBPS/images/209.avif)
+<img src="OEBPS/images/211.avif" height="718" data-height-mm="190" title="Michael Beleites - Dorf-Ethos: Für eine bodenständige Moral (2025)">
 
 <!-- </cover-image> -->
 
