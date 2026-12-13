@@ -194,7 +194,7 @@ def readme_sections(config):
         sections["description"] = "\n\n".join(description)
     if config.store_url:
         sections["store-url"] = config.store_url
-    cover = config.cover_image or config.front_cover_page
+    cover = config.cover_image or config.main_book_cover_page
     if isinstance(cover, int) and cover:
         # resolve cover page number to cover image path
         page_num = cover
@@ -205,7 +205,17 @@ def readme_sections(config):
     if isinstance(cover, (str, Path)) and cover:
         # TODO when do we need angle brackets "<...>" around "{cover}"
         # sections["cover-image"] = f"![{book_name}](<{cover}>)"
-        sections["cover-image"] = f"![{book_name}]({cover})"
+        # sections["cover-image"] = f"![{book_name}]({cover})"
+        # use the original book cover size
+        book_height_px = config.book_height_mm * 96 / 25.4
+        sections["cover-image"] = (
+            f'<img src="{cover}"'
+            f' height="{round(book_height_px)}"'
+            f' data-height-mm="{config.book_height_mm}"'
+            # TODO escape doublequotes in book_name
+            f' title="{book_name}"'
+            f'>'
+        )
     if config.git_repo_mirror_urls is not None:
         sections["mirrors-list"] = "\n".join(
             f"- {url}" for url in config.git_repo_mirror_urls

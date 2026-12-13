@@ -3,8 +3,10 @@
 
 Scan each cover upright with a contrasting black or white border around it.
 The border can vary in brightness if the cover edges remain visible.
-The first full-width cover scanned is assumed to be the front. Use --front,
---back and --spine to identify scans by filename or timestamp when needed.
+Interactive scan filenames identify the cover parts. The newest usable
+scan for each part is used. For older, unlabeled scans, the first
+full-width cover is assumed to be the front. Use --front, --back and
+--spine to select specific scans by filename or timestamp.
 """
 
 import argparse
@@ -27,7 +29,17 @@ from epub_fxl_scanner.shared import filename_of_page, load_config
 
 
 COVER_NAMES = ("front", "back", "spine")
+FLAP_NAMES = ("front-flap", "back-flap")
 IMAGE_SUFFIXES = {".tif", ".tiff", ".jpg", ".jpeg", ".png", ".avif"}
+
+
+def cover_part(path):
+    # parse filename from bin/010-scan-cover.py
+    # filename = f"{int(time.time())}-{part}.{scan_format}"
+    timestamp, _, part = path.stem.partition("-")
+    if timestamp.isdecimal() and part:
+        return part
+    return None
 
 
 def workdir_path(path):
@@ -312,7 +324,9 @@ def write_outputs(selected, config, dst, merge_dst, page_names):
           TemporaryDirectory(dir=merge_dst, prefix=".cover-") as merge_work):
         work, merge_work = Path(work), Path(merge_work)
         images = {}
-        for name in COVER_NAMES:
+        for name in (*COVER_NAMES, *FLAP_NAMES):
+            if name not in selected:
+                continue
             scan = selected[name]
             print(f"{name}: using {scan.path}", flush=True)
             images[name] = prepare_cover(scan, config, work / "calibrated.tiff")
@@ -366,7 +380,8 @@ def main():
     sources = {}
     for directory in sorted(directories):
         for path in sorted(directory.iterdir()):
-            if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES:
+            if (path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+                    and cover_part(path) in (None, *COVER_NAMES, *FLAP_NAMES)):
                 sources.setdefault(path.resolve(), path)
     paths = sorted(sources.values(),
                    key=lambda path: (int(path.stem) if path.stem.isdecimal() else math.inf, path))
@@ -377,12 +392,16 @@ def main():
         config = load_config()
         if config.num_pages == 0:
             raise ValueError("config.num_pages is zero. hint: update config.toml")
-        page_names = {"front": filename_of_page(config.front_cover_page, config),
-                      "backspine": filename_of_page(config.back_cover_page, config)}
+        page_names = {
+            "front": filename_of_page(config.cover_outside_front_page, config),
+            "backspine": filename_of_page(config.cover_outside_backspine_page, config),
+        }
         if page_names["front"] == page_names["backspine"]:
             raise ValueError("front and back cover page numbers must differ")
 
-        outputs = [args.dst / f"{name}.tiff" for name in (*COVER_NAMES, "backspine")]
+        parts = {path: cover_part(path) for path in paths}
+        flaps = set(parts.values()).intersection(FLAP_NAMES)
+        outputs = [args.dst / f"{name}.tiff" for name in (*COVER_NAMES, "backspine", *flaps)]
         outputs.extend(args.merge_dst / filename for filename in page_names.values())
         newest_scan = max(path.stat().st_mtime_ns for path in paths)
         if all(path.is_file() and path.stat().st_mtime_ns >= newest_scan for path in outputs):
@@ -401,13 +420,34 @@ def main():
             value = getattr(args, name)
             if value is not None:
                 matches = [scan for scan in scans if value in (scan.path.name, scan.path.stem)
+                           or (parts[scan.path] is not None
+                               and value == scan.path.stem.partition("-")[0])
                            or Path(value).resolve() == scan.path.resolve()]
                 if len(matches) != 1:
                     raise ValueError(f"--{name} must identify exactly one usable scan: {value}")
                 explicit[name] = matches[0]
         if len({scan.path for scan in explicit.values()}) != len(explicit):
             raise ValueError("each cover must use a different scan")
-        selected = select_covers(group_scans(scans), explicit)
+
+        labeled = {}
+        explicit_paths = {scan.path for scan in explicit.values()}
+        for scan in sorted((scan for scan in scans if parts[scan.path] is not None),
+                           key=lambda scan: int(scan.path.stem.partition("-")[0]),
+                           reverse=True):
+            if scan.path not in explicit_paths:
+                labeled.setdefault(parts[scan.path], scan)
+
+        selected = {name: explicit.get(name, labeled.get(name)) for name in COVER_NAMES
+                    if name in explicit or name in labeled}
+        if len(selected) != len(COVER_NAMES):
+            candidates = [scan for scan in scans if parts[scan.path] is None
+                          or any(scan is chosen for chosen in selected.values())]
+            selected = select_covers(group_scans(candidates), selected)
+        for name in FLAP_NAMES:
+            if name in labeled:
+                selected[name] = labeled[name]
+            elif name in flaps:
+                raise ValueError(f"no usable scan for the {name}")
         write_outputs(selected, config, args.dst, args.merge_dst, page_names)
     except (ValueError, OSError, subprocess.CalledProcessError, cv2.error) as error:
         parser.exit(1, f"error: {error}\n")
