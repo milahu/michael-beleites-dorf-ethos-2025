@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# TODO use different config.scan_mode values for different pages
+# TODO use config.scan_mode_color only for config.color_pages
 # scan_mode_grayscale = "True Gray"
 # scan_mode_color = "24bit Color[Fast]"
 # scan config.color_pages with scan_mode = config.scan_mode_color
@@ -199,6 +199,7 @@ def main():
         if args.first_page is not None and args.first_page != first_page:
             parser.error(f"--continue must start at page {first_page}")
     else:
+        first_page = 1
         timestamp = datetime.now().astimezone().strftime(SCAN_TIMESTAMP_FORMAT)
         batch = Path(f"{Path(__file__).stem}.{timestamp}")
         batch.mkdir()
@@ -241,7 +242,7 @@ def main():
     next_page = first_page
     tqdm_kwargs = dict(
         total=config.num_pages,
-        initial=len(existing_scans),
+        initial=first_page,
         ncols=80,
         unit="page",
     )
