@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
 
+# TODO use different config.scan_mode values for different pages
+# scan_mode_grayscale = "True Gray"
+# scan_mode_color = "24bit Color[Fast]"
+# scan config.color_pages with scan_mode = config.scan_mode_color
+# scan all other pages with scan_mode = config.scan_mode_grayscale
+# why: scan faster
+# color scans are 3 times slower than grayscale scans
+# so scanning the whole book in color
+# for just a few color pages is a waste of time
+
 import os
 import sys
 import argparse
@@ -166,6 +176,7 @@ def main():
     first_page = args.first_page
     existing_scans = set()
     if args.continue_scan:
+        assert config.num_pages != 0
         batch = find_last_scan()
         if batch is None:
             parser.error("no previous scan found")
@@ -194,6 +205,9 @@ def main():
         metadata_path = batch / "config.json"
     page_num_fmt = f"%0{config.page_num_width}d"
     batch_pattern = str(batch / (page_num_fmt + "." + config.scan_format))
+
+    if config.num_pages == 0:
+        print("note: config.num_pages is zero")
 
     scanimage_scan_format = config.scan_format
     if scanimage_scan_format == "jpg":
@@ -225,12 +239,22 @@ def main():
 
     print(f"scanning from page {first_page}", flush=True)
     next_page = first_page
+    tqdm_kwargs = dict(
+        total=config.num_pages,
+        initial=len(existing_scans),
+        ncols=80,
+        unit="page",
+    )
+    popen_kwargs = dict(
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+    )
     try:
         with (
-            tqdm(total=config.num_pages, initial=len(existing_scans), ncols=80, unit="page") as progress,
-            subprocess.Popen(
-                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
-            ) as proc,
+            tqdm(**tqdm_kwargs) as progress,
+            subprocess.Popen(cmd, **popen_kwargs) as proc,
         ):
             for line in proc.stdout:
                 message = line.rstrip("\n")
